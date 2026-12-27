@@ -63,7 +63,10 @@ class UrlHandlerFilterTests {
 	@Test
 	void redirect() throws URISyntaxException {
 		testRedirect("/**", new URI(null, null, "/path/123/", null, null), "/path/123");
-		// no way to create java.net.URI with leading slashes
+		// leading slashes only parse as path with a scheme and host present
+		testRedirect("/**", URI.create("http://localhost//path/123/"), "/path/123");
+		testRedirect("/**", URI.create("http://localhost///path/123/"), "/path/123");
+		testRedirect("/**", URI.create("http://localhost////path/123/"), "/path/123");
 	}
 
 	private static void testRedirect(String pattern, URI uri, String location) {
